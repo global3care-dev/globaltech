@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}About Us - SOLARIAN{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="bg-dark text-light py-5">
+    <div class="container">
+        <h1 class="display-5"><i class="fas fa-info-circle"></i> About SOLARIAN</h1>
+        <p class="lead">Pioneering solar energy solutions since 2018</p>
+    </div>
+</section>
+
+<!-- About Content -->
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-center gap-5">
+            <div class="col-lg-6">
+                <h2 class="mb-4">Our Mission</h2>
+                <p class="lead">
+                    To make clean, renewable solar energy accessible to every home and business in India, 
+                    enabling energy independence and reducing carbon footprint while maximizing financial savings.
+                </p>
+                <h3 class="mt-5 mb-3">Why We Started</h3>
+                <p>
+                    With rising electricity costs and environmental concerns, we realized there was a need for 
+                    professional, trustworthy solar installation services. SOLARIAN was founded to fill that gap.
+                </p>
+                <ul class="list-unstyled mt-4">
+                    <li class="mb-3"><strong><i class="fas fa-check-circle text-success"></i> 8+ Years Experience</strong></li>
+                    <li class="mb-3"><strong><i class="fas fa-check-circle text-success"></i> 50+ Projects Completed</strong></li>
+                    <li class="mb-3"><strong><i class="fas fa-check-circle text-success"></i> 100% Customer Satisfaction</strong></li>
+                </ul>
+            </div>
+            <div class="col-lg-6">
+                <div class="bg-light p-5 rounded">
+                    <h3 class="mb-4">Our Values</h3>
+                    <div class="mb-4">
+                        <h5><i class="fas fa-lightbulb text-warning"></i> Innovation</h5>
+                        <p>Always using the latest solar technology and best practices</p>
+                    </div>
+                    <div class="mb-4">
+                        <h5><i class="fas fa-handshake text-primary"></i> Integrity</h5>
+                        <p>Transparent pricing and honest communication with every client</p>
+                    </div>
+                    <div class="mb-4">
+                        <h5><i class="fas fa-globe text-success"></i> Sustainability</h5>
+                        <p>Committed to environmental protection and clean energy</p>
+                    </div>
+                    <div>
+                        <h5><i class="fas fa-star text-warning"></i> Excellence</h5>
+                        <p>Premium quality installations with superior customer service</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">Meet Our Team</h2>
+        <div class="row g-4">
+            {% for member in team %}
+            <div class="col-md-4">
+                <div class="card h-100 border-0 text-center shadow-sm">
+                    <div class="card-body">
+                        <div class="team-avatar mb-3" style="width: 100px; height: 100px; margin: 0 auto; border-radius: 50%; background: linear-gradient(135deg, #1e88e5 0%, #0d47a1 100%); display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-user text-light fa-3x"></i>
+                        </div>
+                        <h5 class="card-title">{{ member.name }}</h5>
+                        <p class="text-muted fw-bold">{{ member.role }}</p>
+                        <p class="card-text">{{ member.experience }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Certifications -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Certifications & Accreditations</h2>
+        <div class="row text-center">
+            <div class="col-md-3 mb-4">
+                <div class="certification-box p-4">
+                    <i class="fas fa-certificate fa-3x text-primary mb-3"></i>
+                    <h6>MNRE Certified</h6>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="certification-box p-4">
+                    <i class="fas fa-certificate fa-3x text-success mb-3"></i>
+                    <h6>ISO 9001:2015</h6>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="certification-box p-4">
+                    <i class="fas fa-certificate fa-3x text-warning mb-3"></i>
+                    <h6>NABET Accredited</h6>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="certification-box p-4">
+                    <i class="fas fa-certificate fa-3x text-info mb-3"></i>
+                    <h6>IEC Compliant</h6>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

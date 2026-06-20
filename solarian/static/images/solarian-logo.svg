@@ -1,0 +1,52 @@
+<!-- SOLARIAN Logo - Save as solarian-logo.svg in static/images/ -->
+<!-- The actual PNG logo you provided should be placed as solarian-logo.png -->
+<svg viewBox="0 0 400 150" xmlns="http://www.w3.org/2000/svg">
+    <!-- Rectangle background for logo -->
+    <rect width="400" height="150" fill="#ffffff" rx="10"/>
+    
+    <!-- House icon -->
+    <g>
+        <!-- Roof -->
+        <polygon points="100,80 140,50 180,80" fill="#2ecc71" stroke="#2ecc71" stroke-width="2"/>
+        <!-- Main house body -->
+        <rect x="95" y="80" width="85" height="60" fill="none" stroke="#34495e" stroke-width="2"/>
+        <!-- Door -->
+        <rect x="132" y="100" width="12" height="40" fill="#e74c3c"/>
+        <!-- Window -->
+        <rect x="105" y="90" width="15" height="15" fill="#3498db"/>
+        <!-- Solar panels on roof -->
+        <rect x="110" y="65" width="60" height="10" fill="#FFD700" stroke="#f39c12" stroke-width="1"/>
+    </g>
+    
+    <!-- Building/skyscraper icons -->
+    <g>
+        <!-- Building 1 -->
+        <rect x="210" y="70" width="25" height="70" fill="#34495e" stroke="#1c1c1c" stroke-width="1"/>
+        <rect x="215" y="75" width="6" height="6" fill="#3498db"/>
+        <rect x="224" y="75" width="6" height="6" fill="#3498db"/>
+        <rect x="215" y="85" width="6" height="6" fill="#3498db"/>
+        <rect x="224" y="85" width="6" height="6" fill="#3498db"/>
+        <rect x="215" y="95" width="6" height="6" fill="#3498db"/>
+        <rect x="224" y="95" width="6" height="6" fill="#3498db"/>
+        
+        <!-- Building 2 (taller) -->
+        <rect x="245" y="50" width="25" height="90" fill="#2c3e50" stroke="#1c1c1c" stroke-width="1"/>
+        <rect x="250" y="55" width="6" height="6" fill="#3498db"/>
+        <rect x="259" y="55" width="6" height="6" fill="#3498db"/>
+        <rect x="250" y="65" width="6" height="6" fill="#3498db"/>
+        <rect x="259" y="65" width="6" height="6" fill="#3498db"/>
+        <rect x="250" y="75" width="6" height="6" fill="#3498db"/>
+        <rect x="259" y="75" width="6" height="6" fill="#3498db"/>
+        <rect x="250" y="85" width="6" height="6" fill="#3498db"/>
+        <rect x="259" y="85" width="6" height="6" fill="#3498db"/>
+        
+        <!-- Building 3 -->
+        <rect x="280" y="60" width="25" height="80" fill="#34495e" stroke="#1c1c1c" stroke-width="1"/>
+        <rect x="285" y="65" width="6" height="6" fill="#3498db"/>
+        <rect x="294" y="65" width="6" height="6" fill="#3498db"/>
+        <rect x="285" y="75" width="6" height="6" fill="#3498db"/>
+        <rect x="294" y="75" width="6" height="6" fill="#3498db"/>
+        <rect x="285" y="85" width="6" height="6" fill="#3498db"/>
+        <rect x="294" y="85" width="6" height="6" fill="#3498db"/>
+    </g>
+</svg>

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Server Error - SOLARIAN{% endblock %}
+
+{% block content %}
+<section class="bg-light py-5" style="min-height: 70vh;">
+    <div class="container text-center">
+        <h1 class="display-1 text-danger fw-bold">500</h1>
+        <h2 class="mb-4">Server Error</h2>
+        <p class="lead mb-5">Something went wrong on our end. Please try again later.</p>
+        <a href="/" class="btn btn-primary btn-lg">
+            <i class="fas fa-home"></i> Go Back Home
+        </a>
+    </div>
+</section>
+{% endblock %}

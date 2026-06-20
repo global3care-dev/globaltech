@@ -1,0 +1,347 @@
+{% extends "base.html" %}
+
+{% block title %}Admin - WhatsApp Messages - SOLARIAN{% endblock %}
+
+{% block content %}
+<!-- Admin Header -->
+<section class="bg-dark text-light py-4">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h1 class="mb-0"><i class="fab fa-whatsapp"></i> WhatsApp Messaging</h1>
+                <p class="text-muted mb-0">Send messages to team groups</p>
+            </div>
+            <a href="/admin/logout" class="btn btn-outline-light">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Main Content -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <!-- Message Composer -->
+            <div class="col-lg-8">
+                <div class="card shadow mb-4">
+                    <div class="card-header bg-primary text-light">
+                        <h5 class="mb-0"><i class="fas fa-pen"></i> Compose Message</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="whatsappForm">
+                            <!-- Group Selection -->
+                            <div class="mb-4">
+                                <label class="form-label"><i class="fas fa-users"></i> <strong>Select Group</strong></label>
+                                <select class="form-select form-select-lg" id="groupId" name="groupId" required>
+                                    <option value="">-- Select a group --</option>
+                                    <option value="solarian_team">SOLARIAN Team</option>
+                                    <option value="installers">Installation Crew</option>
+                                    <option value="support">Support Team</option>
+                                    <option value="management">Management</option>
+                                    <option value="all">All Groups</option>
+                                </select>
+                                <small class="text-muted d-block mt-2">
+                                    <i class="fas fa-info-circle"></i> Select which group to send the message to
+                                </small>
+                            </div>
+
+                            <!-- Message Type -->
+                            <div class="mb-4">
+                                <label class="form-label"><i class="fas fa-layer-group"></i> <strong>Message Type</strong></label>
+                                <div class="btn-group w-100" role="group">
+                                    <input type="radio" class="btn-check" name="messageType" id="typeCustom" value="custom" checked>
+                                    <label class="btn btn-outline-primary" for="typeCustom">Custom Message</label>
+                                    
+                                    <input type="radio" class="btn-check" name="messageType" id="typeTemplate" value="template">
+                                    <label class="btn btn-outline-primary" for="typeTemplate">Quick Template</label>
+                                </div>
+                            </div>
+
+                            <!-- Quick Templates -->
+                            <div id="templateSection" class="mb-4" style="display:none;">
+                                <label class="form-label"><strong>Select Template</strong></label>
+                                <select class="form-select" id="messageTemplate">
+                                    <option value="">-- Select template --</option>
+                                    <option value="meeting">Team Meeting</option>
+                                    <option value="project">Project Update</option>
+                                    <option value="emergency">Emergency Alert</option>
+                                    <option value="celebration">Celebration/Achievement</option>
+                                    <option value="announcement">Important Announcement</option>
+                                </select>
+                            </div>
+
+                            <!-- Message Content -->
+                            <div class="mb-4">
+                                <label class="form-label"><i class="fas fa-comment"></i> <strong>Message</strong></label>
+                                <textarea class="form-control" id="message" name="message" rows="6" placeholder="Type your message here..." required></textarea>
+                                <small class="text-muted d-block mt-2" id="charCount">Characters: 0</small>
+                            </div>
+
+                            <!-- Emoji and Formatting -->
+                            <div class="mb-4">
+                                <div class="btn-group btn-group-sm mb-3" role="group">
+                                    <button type="button" class="btn btn-outline-secondary" title="Add emoji" onclick="addEmoji('👍')">👍</button>
+                                    <button type="button" class="btn btn-outline-secondary" title="Add emoji" onclick="addEmoji('✓')">✓</button>
+                                    <button type="button" class="btn btn-outline-secondary" title="Add emoji" onclick="addEmoji('⚠️')">⚠️</button>
+                                    <button type="button" class="btn btn-outline-secondary" title="Add emoji" onclick="addEmoji('📞')">📞</button>
+                                    <button type="button" class="btn btn-outline-secondary" title="Add emoji" onclick="addEmoji('⏰')">⏰</button>
+                                    <button type="button" class="btn btn-outline-secondary" title="Add emoji" onclick="addEmoji('📍')">📍</button>
+                                </div>
+                                <small class="text-muted">Quick emoji shortcuts</small>
+                            </div>
+
+                            <!-- Scheduling (Optional) -->
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <label class="form-label"><i class="fas fa-calendar"></i> Schedule Send (Optional)</label>
+                                    <input type="datetime-local" class="form-control" id="scheduleTime">
+                                    <small class="text-muted">Leave empty to send immediately</small>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label"><i class="fas fa-bell"></i> Mark as Priority</label>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="isPriority">
+                                        <label class="form-check-label" for="isPriority">
+                                            Mark as high priority
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Send Button -->
+                            <div class="d-flex gap-2">
+                                <button type="submit" class="btn btn-success btn-lg" id="sendBtn">
+                                    <i class="fab fa-whatsapp"></i> Send Message
+                                </button>
+                                <button type="reset" class="btn btn-outline-secondary btn-lg">
+                                    <i class="fas fa-redo"></i> Clear
+                                </button>
+                            </div>
+                        </form>
+                        
+                        <!-- Status Message -->
+                        <div id="statusMessage" class="mt-4" style="display:none;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar - Message History & Info -->
+            <div class="col-lg-4">
+                <!-- Send Status -->
+                <div class="card shadow mb-4">
+                    <div class="card-header bg-info text-light">
+                        <h6 class="mb-0"><i class="fas fa-info-circle"></i> Message Info</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <p class="mb-1"><strong>Status:</strong></p>
+                            <span id="status" class="badge bg-secondary">Ready</span>
+                        </div>
+                        <div class="mb-3">
+                            <p class="mb-1"><strong>Last Message:</strong></p>
+                            <p id="lastMsg" class="text-muted small">No messages sent yet</p>
+                        </div>
+                        <div class="mb-3">
+                            <p class="mb-1"><strong>Delivery Status:</strong></p>
+                            <p id="delivery" class="text-muted small">-</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Groups -->
+                <div class="card shadow mb-4">
+                    <div class="card-header bg-success text-light">
+                        <h6 class="mb-0"><i class="fas fa-check-circle"></i> Active Groups</h6>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li class="mb-2 pb-2 border-bottom">
+                                <i class="fas fa-circle text-success"></i> SOLARIAN Team (12 members)
+                            </li>
+                            <li class="mb-2 pb-2 border-bottom">
+                                <i class="fas fa-circle text-success"></i> Installation Crew (8 members)
+                            </li>
+                            <li class="mb-2 pb-2 border-bottom">
+                                <i class="fas fa-circle text-success"></i> Support Team (5 members)
+                            </li>
+                            <li class="mb-2 pb-2">
+                                <i class="fas fa-circle text-success"></i> Management (3 members)
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Help & Tips -->
+                <div class="card shadow border-warning">
+                    <div class="card-header bg-warning text-dark">
+                        <h6 class="mb-0"><i class="fas fa-lightbulb"></i> Tips</h6>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled small">
+                            <li class="mb-2"><strong>💡</strong> Keep messages concise and clear</li>
+                            <li class="mb-2"><strong>⏰</strong> Use scheduling for off-hours messages</li>
+                            <li class="mb-2"><strong>⭐</strong> Mark important messages as priority</li>
+                            <li class="mb-2"><strong>✅</strong> Confirm delivery after sending</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Message History -->
+        <div class="card shadow mt-4">
+            <div class="card-header bg-dark text-light">
+                <h5 class="mb-0"><i class="fas fa-history"></i> Recent Messages</h5>
+            </div>
+            <div class="card-body">
+                <div id="messageHistory" class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Group</th>
+                                <th>Message Preview</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyBody">
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-4">
+                                    <i class="fas fa-inbox"></i> No messages sent yet
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Toggle between custom and template messages
+document.querySelectorAll('input[name="messageType"]').forEach(radio => {
+    radio.addEventListener('change', (e) => {
+        if (e.target.value === 'template') {
+            document.getElementById('templateSection').style.display = 'block';
+        } else {
+            document.getElementById('templateSection').style.display = 'none';
+        }
+    });
+});
+
+// Character counter
+document.getElementById('message').addEventListener('input', (e) => {
+    document.getElementById('charCount').textContent = `Characters: ${e.target.value.length}`;
+});
+
+// Add emoji to message
+function addEmoji(emoji) {
+    const textarea = document.getElementById('message');
+    textarea.value += emoji;
+    textarea.focus();
+    document.getElementById('charCount').textContent = `Characters: ${textarea.value.length}`;
+}
+
+// Template messages
+const templates = {
+    meeting: 'Hi Team! 📅\n\nWe have a team meeting scheduled.\nPlease be ready and confirm your attendance.\n\nThanks!',
+    project: 'Project Update 📊\n\nRecent progress:\n✓ System installed\n✓ Testing completed\n✓ Ready for commissioning',
+    emergency: '⚠️ URGENT ⚠️\n\nRequire immediate attention.\nPlease respond ASAP.',
+    celebration: '🎉 Great News! 🎉\n\nCongratulations on the achievement!\nLooking forward to more successes.',
+    announcement: '📢 Important Announcement\n\nPlease read carefully and share with your team.\nCritical information attached.'
+};
+
+document.getElementById('messageTemplate').addEventListener('change', (e) => {
+    if (e.target.value) {
+        document.getElementById('message').value = templates[e.target.value];
+        document.getElementById('charCount').textContent = `Characters: ${templates[e.target.value].length}`;
+    }
+});
+
+// Send message
+document.getElementById('whatsappForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const groupId = document.getElementById('groupId').value;
+    const message = document.getElementById('message').value;
+    const isPriority = document.getElementById('isPriority').checked;
+    
+    if (!groupId || !message) {
+        alert('Please select a group and enter a message');
+        return;
+    }
+    
+    const sendBtn = document.getElementById('sendBtn');
+    sendBtn.disabled = true;
+    sendBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+    
+    try {
+        const response = await fetch('/admin/send-whatsapp', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                group_id: groupId,
+                message: message,
+                priority: isPriority
+            })
+        });
+        
+        const result = await response.json();
+        const statusDiv = document.getElementById('statusMessage');
+        
+        if (result.status === 'success') {
+            statusDiv.innerHTML = `<div class="alert alert-success"><i class="fas fa-check-circle"></i> ${result.message}</div>`;
+            
+            // Update status
+            document.getElementById('status').textContent = 'Sent ✓';
+            document.getElementById('status').className = 'badge bg-success';
+            document.getElementById('lastMsg').textContent = new Date().toLocaleString();
+            document.getElementById('delivery').textContent = '✓ Delivered';
+            
+            // Add to history
+            addToHistory(groupId, message.substring(0, 50));
+            
+            // Reset form after 2 seconds
+            setTimeout(() => {
+                document.getElementById('whatsappForm').reset();
+                statusDiv.style.display = 'none';
+            }, 2000);
+        } else {
+            statusDiv.innerHTML = `<div class="alert alert-danger"><i class="fas fa-exclamation"></i> ${result.message}</div>`;
+        }
+        statusDiv.style.display = 'block';
+    } catch (error) {
+        document.getElementById('statusMessage').innerHTML = `<div class="alert alert-danger"><i class="fas fa-exclamation"></i> Error: ${error.message}</div>`;
+        document.getElementById('statusMessage').style.display = 'block';
+    } finally {
+        sendBtn.disabled = false;
+        sendBtn.innerHTML = '<i class="fab fa-whatsapp"></i> Send Message';
+    }
+});
+
+// Add to message history
+function addToHistory(group, message) {
+    const historyBody = document.getElementById('historyBody');
+    
+    // Remove "No messages" row if present
+    if (historyBody.innerHTML.includes('No messages sent yet')) {
+        historyBody.innerHTML = '';
+    }
+    
+    const row = document.createElement('tr');
+    row.innerHTML = `
+        <td>${new Date().toLocaleTimeString()}</td>
+        <td><span class="badge bg-primary">${group}</span></td>
+        <td><small>${message}...</small></td>
+        <td><span class="badge bg-success">✓ Sent</span></td>
+    `;
+    historyBody.insertBefore(row, historyBody.firstChild);
+}
+</script>
+{% endblock %}

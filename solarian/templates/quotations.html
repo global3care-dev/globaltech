@@ -1,0 +1,220 @@
+{% extends "base.html" %}
+
+{% block title %}Quotations & Pricing - SOLARIAN{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="bg-dark text-light py-5">
+    <div class="container">
+        <h1 class="display-5"><i class="fas fa-quote"></i> Quotations & Pricing</h1>
+        <p class="lead">See detailed quotes for our solar installation packages</p>
+    </div>
+</section>
+
+<!-- Quotations -->
+<section class="py-5">
+    <div class="container">
+        {% for key, quote in quotations.items() %}
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto">
+                <div class="card shadow">
+                    <div class="card-header bg-gradient" style="background: linear-gradient(135deg, #1e88e5 0%, #0d47a1 100%);">
+                        <h3 class="text-light mb-0">
+                            <i class="fas fa-solar-panel"></i> {{ quote.title }}
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <!-- Specifications -->
+                        <div class="row mb-4">
+                            <div class="col-md-4">
+                                <h6 class="text-muted">System Capacity</h6>
+                                <p class="fs-5 fw-bold text-primary">{{ quote.capacity }}</p>
+                            </div>
+                            <div class="col-md-4">
+                                <h6 class="text-muted">Inverter Type</h6>
+                                <p class="fs-5 fw-bold">{{ quote.inverter }}</p>
+                            </div>
+                            <div class="col-md-4">
+                                <h6 class="text-muted">Panel Configuration</h6>
+                                <p class="fs-5 fw-bold">{{ quote.panels_count }} x {{ quote.panel_wattage }}</p>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <!-- Features -->
+                        <h5 class="mb-3">Key Features</h5>
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <ul class="list-unstyled">
+                                    {% set mid = quote.features|length // 2 %}
+                                    {% for feature in quote.features[:mid] %}
+                                    <li class="mb-2">
+                                        <i class="fas fa-check-circle text-success"></i> {{ feature }}
+                                    </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <ul class="list-unstyled">
+                                    {% set mid = quote.features|length // 2 %}
+                                    {% for feature in quote.features[mid:] %}
+                                    <li class="mb-2">
+                                        <i class="fas fa-check-circle text-success"></i> {{ feature }}
+                                    </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <!-- Includes -->
+                        <h5 class="mb-3">Package Includes</h5>
+                        <ul class="list-group list-group-flush mb-4">
+                            {% for item in quote.includes %}
+                            <li class="list-group-item">
+                                <i class="fas fa-box text-primary"></i> {{ item }}
+                            </li>
+                            {% endfor %}
+                        </ul>
+
+                        <hr>
+
+                        <!-- Price -->
+                        <div class="row align-items-center">
+                            <div class="col-md-6">
+                                <h4 class="text-dark mb-0">
+                                    Investment: <span class="text-success fw-bold">{{ quote.price }}</span>
+                                </h4>
+                                <small class="text-muted">After Government Subsidies Available</small>
+                            </div>
+                            <div class="col-md-6 text-end">
+                                <a href="/contact?quote={{ key }}" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-check"></i> Get This Quote
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Comparison & Benefits -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">Cost vs Benefits Analysis</h2>
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="card border-0 h-100">
+                    <div class="card-body">
+                        <h5 class="card-title text-danger">
+                            <i class="fas fa-times-circle"></i> Without Solar
+                        </h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">
+                                <i class="fas fa-arrow-up text-danger"></i> <strong>Rising Electricity Bills</strong>
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-pollution text-danger"></i> <strong>Carbon Footprint</strong>
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-hand-holding-heart text-danger"></i> <strong>Dependency on Grid</strong>
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-ban text-danger"></i> <strong>No Energy Independence</strong>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card border-0 h-100">
+                    <div class="card-body">
+                        <h5 class="card-title text-success">
+                            <i class="fas fa-check-circle"></i> With SOLARIAN Solar
+                        </h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">
+                                <i class="fas fa-arrow-down text-success"></i> <strong>Lower Monthly Bills</strong>
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-leaf text-success"></i> <strong>Clean Energy</strong>
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-shield-alt text-success"></i> <strong>Energy Security</strong>
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-star text-success"></i> <strong>25-Year Warranty</strong>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ROI Calculator -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Quick ROI Calculator</h2>
+        <div class="row">
+            <div class="col-lg-6 mx-auto">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label">Monthly Electricity Bill (₹)</label>
+                            <input type="number" class="form-control" id="monthlyBill" placeholder="e.g., 5000" value="5000">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">System Capacity (KW)</label>
+                            <select class="form-select" id="capacity">
+                                <option value="3">3 KW</option>
+                                <option value="5">5 KW</option>
+                                <option value="6" selected>6 KW</option>
+                                <option value="10">10 KW</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary w-100" onclick="calculateROI()">
+                            <i class="fas fa-calculator"></i> Calculate ROI
+                        </button>
+                        <div id="roiResult" class="mt-4" style="display:none;">
+                            <div class="alert alert-info">
+                                <h6>Estimated Savings</h6>
+                                <p id="yearlySavings" class="fs-5 mb-2"><strong>Yearly Savings: ₹0</strong></p>
+                                <p id="paybackPeriod" class="fs-5 mb-2"><strong>Payback Period: 0 Years</strong></p>
+                                <p id="savings25Years" class="fs-5 text-success"><strong>25-Year Savings: ₹0</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function calculateROI() {
+    const monthlyBill = parseFloat(document.getElementById('monthlyBill').value);
+    const capacity = parseFloat(document.getElementById('capacity').value);
+    
+    // Assume 70% bill reduction with solar
+    const billReduction = 0.70;
+    const yearlySavings = (monthlyBill * 12 * billReduction);
+    const investmentCost = capacity * 580000; // ₹580,000 per KW
+    const paybackYears = investmentCost / yearlySavings;
+    const savings25Years = yearlySavings * 25;
+    
+    document.getElementById('yearlySavings').textContent = `Yearly Savings: ₹${yearlySavings.toFixed(0)}`;
+    document.getElementById('paybackPeriod').textContent = `Payback Period: ${paybackYears.toFixed(1)} Years`;
+    document.getElementById('savings25Years').textContent = `25-Year Savings: ₹${savings25Years.toFixed(0)}`;
+    document.getElementById('roiResult').style.display = 'block';
+}
+</script>
+{% endblock %}

@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block title %}Our Services - SOLARIAN{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="bg-dark text-light py-5">
+    <div class="container">
+        <h1 class="display-5"><i class="fas fa-cogs"></i> Our Services</h1>
+        <p class="lead">Complete solar energy solutions for your home and business</p>
+    </div>
+</section>
+
+<!-- Services Grid -->
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            {% for service in services %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm service-card">
+                    <div class="card-body text-center">
+                        <div class="service-icon mb-3" style="font-size: 3rem;">
+                            {{ service.icon }}
+                        </div>
+                        <h5 class="card-title">{{ service.title }}</h5>
+                        <p class="card-text">{{ service.description }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Service Details -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">Our Complete Service Package</h2>
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="accordion" id="servicesAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">
+                                <i class="fas fa-tools"></i> System Design & Planning
+                            </button>
+                        </h2>
+                        <div id="collapse1" class="accordion-collapse collapse show" data-bs-parent="#servicesAccordion">
+                            <div class="accordion-body">
+                                We analyze your energy consumption, roof condition, and sun exposure to design the perfect solar system for you. Our engineers prepare detailed plans and handle all government approvals.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
+                                <i class="fas fa-hammer"></i> Professional Installation
+                            </button>
+                        </h2>
+                        <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#servicesAccordion">
+                            <div class="accordion-body">
+                                Our certified installers handle everything from roof mounting to electrical connections. We ensure safety, quality, and compliance with all regulations.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3">
+                                <i class="fas fa-mobile-alt"></i> Monitoring & Control
+                            </button>
+                        </h2>
+                        <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#servicesAccordion">
+                            <div class="accordion-body">
+                                Real-time monitoring of your solar system performance. Track energy production, savings, and system health through our mobile app and web dashboard.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4">
+                                <i class="fas fa-wrench"></i> Maintenance & Support
+                            </button>
+                        </h2>
+                        <div id="collapse4" class="accordion-collapse collapse" data-bs-parent="#servicesAccordion">
+                            <div class="accordion-body">
+                                Annual maintenance, cleaning, and 24/7 technical support. We ensure your system runs at peak efficiency throughout its lifespan.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse5">
+                                <i class="fas fa-battery-full"></i> Battery Storage
+                            </button>
+                        </h2>
+                        <div id="collapse5" class="accordion-collapse collapse" data-bs-parent="#servicesAccordion">
+                            <div class="accordion-body">
+                                Add Tesla Powerwall or other battery storage solutions to your system. Store excess energy and use it during nights or power outages.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse6">
+                                <i class="fas fa-chart-pie"></i> Subsidy & Financing
+                            </button>
+                        </h2>
+                        <div id="collapse6" class="accordion-collapse collapse" data-bs-parent="#servicesAccordion">
+                            <div class="accordion-body">
+                                We help you apply for government subsidies and arrange flexible financing options. Make solar affordable for everyone.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .service-card {
+        transition: all 0.3s ease;
+    }
+    .service-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15) !important;
+    }
+    .service-icon {
+        transition: transform 0.3s ease;
+    }
+    .service-card:hover .service-icon {
+        transform: scale(1.1);
+    }
+</style>
+{% endblock %}
