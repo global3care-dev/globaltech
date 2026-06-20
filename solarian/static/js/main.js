@@ -194,4 +194,4 @@ if (document.readyState === 'loading') {
 // Log helpful info
 console.log('%cSOLARIAN', 'color: #1e88e5; font-size: 20px; font-weight: bold;');
 console.log('Solar Energy Solutions for a Better Future');
-console.log('Contact: info@solarian.in | WhatsApp: +91-XXXX-XXXX-XX');
+console.log('Contact: solariansales@gmail.com | WhatsApp: +91 99523 36884');
